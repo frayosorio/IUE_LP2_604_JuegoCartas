@@ -19,13 +19,14 @@ public class Jugador {
     }
 
     public void mostrar(JPanel pnl) {
-        pnl.removeAll();
+        pnl.removeAll(); // limpiar el panel
         pnl.setLayout(null);
         int posicion = MARGEN + TOTAL_CARTAS * DISTANCIA;
-        for (Carta carta : cartas) {
+        for (Carta carta : cartas) { // recorrer una colección de objetos
             posicion -= DISTANCIA;
             carta.mostrar(pnl, posicion, MARGEN);
         }
         pnl.repaint();
     }
+
 }

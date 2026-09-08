@@ -1,4 +1,6 @@
 import java.awt.Color;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.Random;
 
 import javax.swing.JButton;
@@ -41,8 +43,16 @@ public class FrmJuego extends JFrame {
         tpJugadores.add("Raul Vidal", pnlJugador2);
 
         // eventos
-        btnRepartir.addActionListener(evento -> {
-            repartir();
+        /*
+         * btnRepartir.addActionListener(evento -> {
+         * repartir();
+         * });
+         */
+
+        btnRepartir.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evento) {
+                repartir();
+            }
         });
 
         btnVerificar.addActionListener(evento -> {
