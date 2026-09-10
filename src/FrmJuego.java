@@ -5,6 +5,7 @@ import java.util.Random;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
@@ -12,6 +13,7 @@ public class FrmJuego extends JFrame {
 
     // variables globales ( variables de clase)
     private JPanel pnlJugador1, pnlJugador2;
+    private JTabbedPane tpJugadores;
     private Jugador jugador1 = new Jugador();
     private Jugador jugador2 = new Jugador();
 
@@ -30,7 +32,7 @@ public class FrmJuego extends JFrame {
         btnVerificar.setBounds(120, 10, 100, 25);
         add(btnVerificar);
 
-        JTabbedPane tpJugadores = new JTabbedPane();
+        tpJugadores = new JTabbedPane();
         tpJugadores.setBounds(10, 50, 470, 200);
         add(tpJugadores);
 
@@ -69,6 +71,17 @@ public class FrmJuego extends JFrame {
     }
 
     private void verificar() {
-
+        String mensaje = "";
+        switch (tpJugadores.getSelectedIndex()) {
+            case 0:
+                mensaje = jugador1.getGrupos();
+                break;
+            case 1:
+                mensaje = jugador2.getGrupos();
+                break;
+        }
+        if(!mensaje.isEmpty()){
+            JOptionPane.showMessageDialog(null, mensaje);
+        }
     }
 }
